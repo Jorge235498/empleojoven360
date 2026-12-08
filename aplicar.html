@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Aplicar a Vacante | EmpleoJoven 360</title>
+
+    <link rel="stylesheet" href="estilos.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <nav>
+
+            <h1>EmpleoJoven 360</h1>
+
+            <div class="hamburguesa"
+                 onclick="toggleMenu()">
+                ☰
+            </div>
+
+            <ul id="menu">
+
+                <li>
+                    <a href="home.html">Inicio</a>
+                </li>
+
+                <li>
+                    <a href="vacantes.html">Vacantes</a>
+                </li>
+
+                <li>
+                    <a href="hoja-vida.html">Hoja de Vida</a>
+                </li>
+
+                <li>
+                    <a href="perfil.html">Mi Perfil</a>
+                </li>
+
+                <li>
+                    <a href="#"
+                       onclick="cerrarSesion(event)">
+                        Cerrar Sesión
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <main class="aplicar-seccion">
+
+        <section class="aplicar-card">
+
+            <div class="aplicar-icono">
+                💼
+            </div>
+
+            <h2>Confirmar Postulación</h2>
+
+            <p class="aplicar-descripcion">
+                Revisa la información de la vacante
+                antes de confirmar tu postulación.
+            </p>
+
+            <div class="detalle-vacante">
+
+                <h3 id="nombreVacante"></h3>
+
+                <p>
+                    🏢 <strong>Empresa:</strong>
+                    <span id="empresaVacante"></span>
+                </p>
+
+                <p>
+                    📍 <strong>Ubicación:</strong>
+                    <span id="ubicacionVacante"></span>
+                </p>
+
+                <p>
+                    💰 <strong>Salario:</strong>
+                    <span id="salarioVacante"></span>
+                </p>
+
+            </div>
+
+            <button
+                id="btnConfirmar"
+                onclick="confirmarVacante()">
+
+                CONFIRMAR VACANTE
+
+            </button>
+
+            <div
+                id="mensajeConfirmacion"
+                class="mensaje-confirmacion"
+                role="status"
+                aria-live="polite"
+                hidden>
+
+                ✅ Lo estaremos contactando para la
+                vacante seleccionada según su perfil.
+
+            </div>
+
+            <a href="vacantes.html"
+               class="volver-vacantes">
+
+                ← Volver a Vacantes
+
+            </a>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        const vacantes = {
+
+            "1": {
+                nombre: "Analista de Datos Junior",
+                empresa: "Microsoft",
+                ubicacion: "Bogotá",
+                salario: "$3.500.000"
+            },
+
+            "2": {
+                nombre: "Auxiliar Administrativo",
+                empresa: "Bancolombia",
+                ubicacion: "Medellín",
+                salario: "$2.200.000"
+            },
+
+            "3": {
+                nombre: "Desarrollador Web Junior",
+                empresa: "Google",
+                ubicacion: "Remoto",
+                salario: "$4.500.000"
+            }
+
+        };
+
+        const parametros =
+            new URLSearchParams(window.location.search);
+
+        const idVacante =
+            parametros.get("vacante");
+
+        const vacante =
+            vacantes[idVacante];
+
+        const botonConfirmar =
+            document.getElementById("btnConfirmar");
+
+        if (vacante) {
+
+            document.getElementById("nombreVacante")
+                .textContent = vacante.nombre;
+
+            document.getElementById("empresaVacante")
+                .textContent = vacante.empresa;
+
+            document.getElementById("ubicacionVacante")
+                .textContent = vacante.ubicacion;
+
+            document.getElementById("salarioVacante")
+                .textContent = vacante.salario;
+
+        } else {
+
+            document.getElementById("nombreVacante")
+                .textContent = "Vacante no encontrada";
+
+            document.querySelector(".detalle-vacante")
+                .querySelectorAll("p")
+                .forEach(elemento => {
+                    elemento.hidden = true;
+                });
+
+            botonConfirmar.disabled = true;
+
+        }
+
+        function confirmarVacante() {
+
+            if (!vacante) {
+                return;
+            }
+
+            document.getElementById("mensajeConfirmacion")
+                .hidden = false;
+
+            botonConfirmar.disabled = true;
+
+            botonConfirmar.textContent =
+                "POSTULACIÓN CONFIRMADA";
+
+        }
+
+        function toggleMenu() {
+
+            document.getElementById("menu")
+                .classList.toggle("activo");
+
+        }
+
+        function cerrarSesion(event) {
+
+            event.preventDefault();
+
+            localStorage.removeItem("logueado");
+
+            alert("Sesión cerrada correctamente.");
+
+            window.location.href = "index.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

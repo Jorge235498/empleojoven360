@@ -3,74 +3,155 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vacantes - EmpleoJoven 360</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Vacantes | EmpleoJoven 360</title>
 
     <link rel="stylesheet" href="estilos.css">
+
 </head>
 
 <body>
 
     <header>
         <nav>
+
             <h1>EmpleoJoven 360</h1>
 
-            <ul>
+            <div class="hamburguesa"
+                 onclick="toggleMenu()">
+                ☰
+            </div>
 
-    <li><a href="index.html">Inicio</a></li>
+            <ul id="menu">
 
-</ul>
+                <li>
+                    <a href="home.html">Inicio</a>
+                </li>
+
+                <li>
+                    <a href="vacantes.html">Vacantes</a>
+                </li>
+
+                <li>
+                    <a href="hoja-vida.html">Hoja de Vida</a>
+                </li>
+
+                <li>
+                    <a href="perfil.html">Mi Perfil</a>
+                </li>
+
+                <li>
+                    <a href="#"
+                       onclick="cerrarSesion(event)">
+                        Cerrar Sesión
+                    </a>
+                </li>
+
+            </ul>
+
         </nav>
     </header>
 
-    <section class="vacantes">
+    <main>
 
-        <h2>Vacantes Disponibles</h2>
+        <section class="vacantes">
 
-        <div class="vacantes-grid">
+            <h2>Vacantes Disponibles</h2>
 
-            <div class="vacante-card">
-                <h3>Analista de Datos Junior</h3>
+            <div class="vacantes-grid">
 
-                <p>🏢 Microsoft</p>
-                <p>📍 Bogotá</p>
-                <p>💰 $3.500.000</p>
+                <!-- VACANTE 1 -->
 
-                <button
-onclick="window.location.href='registro.html'">
-    Aplicar
-</button>
+                <div class="vacante-card">
+
+                    <h3>Analista de Datos Junior</h3>
+
+                    <p>🏢 Microsoft</p>
+
+                    <p>📍 Bogotá</p>
+
+                    <p>💰 $3.500.000</p>
+
+                    <button onclick="aplicarVacante(1)">
+                        Aplicar
+                    </button>
+
+                </div>
+
+                <!-- VACANTE 2 -->
+
+                <div class="vacante-card">
+
+                    <h3>Auxiliar Administrativo</h3>
+
+                    <p>🏢 Bancolombia</p>
+
+                    <p>📍 Medellín</p>
+
+                    <p>💰 $2.200.000</p>
+
+                    <button onclick="aplicarVacante(2)">
+                        Aplicar
+                    </button>
+
+                </div>
+
+                <!-- VACANTE 3 -->
+
+                <div class="vacante-card">
+
+                    <h3>Desarrollador Web Junior</h3>
+
+                    <p>🏢 Google</p>
+
+                    <p>📍 Remoto</p>
+
+                    <p>💰 $4.500.000</p>
+
+                    <button onclick="aplicarVacante(3)">
+                        Aplicar
+                    </button>
+
+                </div>
+
             </div>
 
-            <div class="vacante-card">
-                <h3>Auxiliar Administrativo</h3>
+        </section>
 
-                <p>🏢 Bancolombia</p>
-                <p>📍 Medellín</p>
-                <p>💰 $2.200.000</p>
+    </main>
 
-                <button
-onclick="window.location.href='registro.html'">
-    Aplicar
-</button>
-            </div>
+    <script>
 
-            <div class="vacante-card">
-                <h3>Desarrollador Web Junior</h3>
+        function aplicarVacante(id) {
 
-                <p>🏢 Google</p>
-                <p>📍 Remoto</p>
-                <p>💰 $4.500.000</p>
+            window.location.href =
+                "aplicar.html?vacante=" + id;
 
-                <button
-onclick="window.location.href='registro.html'">
-    Aplicar
-</button>
-            </div>
+        }
 
-        </div>
+        function toggleMenu() {
 
-    </section>
+            document.getElementById("menu")
+                .classList.toggle("activo");
+
+        }
+
+        function cerrarSesion(event) {
+
+            event.preventDefault();
+
+            localStorage.removeItem("logueado");
+
+            alert("Sesión cerrada correctamente.");
+
+            window.location.href = "index.html";
+
+        }
+
+    </script>
 
 </body>
 

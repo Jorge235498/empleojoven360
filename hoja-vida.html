@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mi Hoja de Vida | EmpleoJoven 360</title>
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+
+            <h1>EmpleoJoven 360</h1>
+
+            <div class="hamburguesa"
+                 onclick="toggleMenu()">
+                ☰
+            </div>
+
+            <ul id="menu">
+
+                <li>
+                    <a href="home.html">Inicio</a>
+                </li>
+
+                <li>
+                    <a href="vacantes.html">Vacantes</a>
+                </li>
+
+                <li>
+                    <a href="hoja-vida.html">Hoja de Vida</a>
+                </li>
+
+                <li>
+                    <a href="perfil.html">Mi Perfil</a>
+                </li>
+
+                <li>
+                    <a href="#"
+                       onclick="cerrarSesion(event)">
+                        Cerrar Sesión
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+    </header>
+
+    <main class="hoja-vida">
+
+        <section class="hoja-vida-card">
+
+            <div class="hoja-vida-icono">
+                📄
+            </div>
+
+            <h2>Mi Hoja de Vida</h2>
+
+            <p>
+                Adjunta tu hoja de vida en formato PDF
+                y prepárate para nuevas oportunidades
+                laborales.
+            </p>
+
+            <div class="hoja-vida-upload">
+
+                <input
+                    type="file"
+                    id="archivoPDF"
+                    accept=".pdf,application/pdf"
+                    hidden
+                >
+
+                <label
+                    for="archivoPDF"
+                    class="boton-pdf">
+
+                    📎 Seleccionar hoja de vida
+
+                </label>
+
+                <p id="nombreArchivo">
+                    No se ha seleccionado ningún archivo.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        function toggleMenu() {
+
+            document
+                .getElementById("menu")
+                .classList.toggle("activo");
+
+        }
+
+        function cerrarSesion(event) {
+
+            event.preventDefault();
+
+            localStorage.removeItem("logueado");
+
+            alert("Sesión cerrada correctamente.");
+
+            window.location.href = "index.html";
+
+        }
+
+        const archivoPDF =
+            document.getElementById("archivoPDF");
+
+        const nombreArchivo =
+            document.getElementById("nombreArchivo");
+
+        archivoPDF.addEventListener("change", function () {
+
+            const archivo = this.files[0];
+
+            if (!archivo) {
+
+                nombreArchivo.textContent =
+                    "No se ha seleccionado ningún archivo.";
+
+                return;
+            }
+
+            const esPDF =
+                archivo.type === "application/pdf" ||
+                archivo.name.toLowerCase().endsWith(".pdf");
+
+            if (!esPDF) {
+
+                alert("Por favor selecciona un archivo PDF.");
+
+                this.value = "";
+
+                nombreArchivo.textContent =
+                    "No se ha seleccionado ningún archivo.";
+
+                return;
+            }
+
+            nombreArchivo.textContent =
+                "✅ Archivo seleccionado: " + archivo.name;
+
+        });
+
+    </script>
+
+</body>
+
+</html>
